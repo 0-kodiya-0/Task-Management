@@ -1,0 +1,14 @@
+{
+  "name": "task-management",
+  "version": "1.0.0",
+  "description": "Full Stack application for managing tasks",
+  "main": "index.js",
+  "workspaces": [
+    "frontend/*",
+    "backend/*"
+  ],
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
