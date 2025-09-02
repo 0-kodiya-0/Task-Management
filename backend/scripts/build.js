@@ -1,8 +1,8 @@
-const esbuild = require('esbuild');
+import { build } from 'esbuild';
 
 async function buildBackend() {
   try {
-    await esbuild.build({
+    await build({
       entryPoints: ['../src/index.ts'],
       bundle: true,
       platform: 'node',
