@@ -4,11 +4,16 @@
   "description": "Full Stack application for managing tasks",
   "main": "index.js",
   "workspaces": [
-    "frontend/*",
-    "backend/*"
+    "frontend",
+    "backend"
   ],
   "scripts": {},
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "concurrently": "^9.2.1",
+    "esbuild": "^0.25.9"
+  }
 }
