@@ -11,17 +11,20 @@ export const configurePassport = () => {
   };
 
   // JWT Strategy for Protected Routes
-  passport.use('jwt', new JwtStrategy(opts, async (payload, done) => {
-    try {
-      const user = await User.findById(payload.userId).select('-password');
-      
-      if (!user) {
-        return done(null, false);
-      }
+  passport.use(
+    'jwt',
+    new JwtStrategy(opts, async (payload, done) => {
+      try {
+        const user = await User.findById(payload.userId).select('-password');
 
-      return done(null, user);
-    } catch (error) {
-      return done(error, false);
-    }
-  }));
+        if (!user) {
+          return done(null, false);
+        }
+
+        return done(null, user);
+      } catch (error) {
+        return done(error, false);
+      }
+    })
+  );
 };

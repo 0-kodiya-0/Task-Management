@@ -1,8 +1,9 @@
 import type { NextFunction, RequestHandler, Response, Request } from 'express';
 import { MongoError } from 'mongodb';
 import { Error as MongooseError } from 'mongoose';
-import jwt from 'jsonwebtoken';
 import { logger } from './logger';
+
+import jwt from 'jsonwebtoken';
 
 export enum ApiErrorCode {
   // Authentication & Authorization

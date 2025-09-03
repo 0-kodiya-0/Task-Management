@@ -1,8 +1,6 @@
 import dotenv from 'dotenv';
 import path from 'path';
 
-// ES module equivalents
-
 // Define required environment variables
 export const REQUIRED_ENV_VARS = ['JWT_SECRET'];
 
@@ -18,7 +16,7 @@ export const OPTIONAL_ENV_VARS = {
   PORT: '3000',
   FRONTEND_URL: 'http://localhost:5173',
   USE_MEMORY_DB: 'false',
-  MEMORY_DB_NAME: 'test-accounts-db',
+  MEMORY_DB_NAME: 'test-db',
   MEMORY_DB_PATH: './.temp/db',
   MEMORY_DB_PORT: '27017',
   MEMORY_DB_VERSION: '7.0.0',
