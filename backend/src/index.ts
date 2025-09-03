@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import { envConfig, getPort, getFrontendUrl } from './config/env.config.ts';
+import { getPort, getFrontendUrl } from './config/env.config.ts';
 import { initializeDB } from './config/database.config.ts';
 import { configurePassport } from './config/passport.config.ts';
 import authRoutes from './routes/authRoutes.ts';
@@ -14,9 +14,6 @@ import {
 } from './utils/responseHandlers.ts';
 import { processCleanup } from './utils/processCleanup.ts';
 import { logger } from './utils/logger.ts';
-
-// Initialize environment config
-envConfig.initialize();
 
 const app = express();
 const PORT = getPort();
@@ -55,7 +52,7 @@ app.use(successHandler);
 app.use(errorHandler);
 
 // 404 handler
-app.use('*', notFoundHandler);
+app.use(notFoundHandler);
 
 // Start server
 const startServer = async () => {
