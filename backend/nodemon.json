@@ -1,4 +1,5 @@
 {
+    "watch": ["src"],
     "exec": "tsx src/index.ts",
     "ignore": [
         ".gitignore"
