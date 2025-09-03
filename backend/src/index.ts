@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import { getPort, getFrontendUrl } from './config/env.config.ts';
+import { getPort, getFrontendUrl, getNodeEnv } from './config/env.config.ts';
 import { initializeDB } from './config/database.config.ts';
 import { configurePassport } from './config/passport.config.ts';
 import authRoutes from './routes/authRoutes.ts';
@@ -55,22 +55,32 @@ app.use(errorHandler);
 app.use(notFoundHandler);
 
 // Start server
-const startServer = async () => {
-  try {
-    await initializeDB();
+export const startServer = async (port?: number) => {
+  if (!port) {
+    port = PORT;
+  }
 
-    const server = app.listen(PORT, () => {
-      logger.info(`Server running on port ${PORT}`);
-      logger.info(`Health check: http://localhost:${PORT}/api/health`);
+  try {
+    if (getNodeEnv() !== 'test') {
+      await initializeDB();
+    }
+
+    const server = app.listen(port, () => {
+      logger.info(`Server running on port ${port}`);
+      logger.info(`Health check: http://localhost:${port}/api/health`);
       logger.info('JWT authentication configured');
     });
 
     // Register server for cleanup
     processCleanup.registerServer('main-server', server);
+
+    return server;
   } catch (error) {
     logger.error('Failed to start server:', error);
     process.exit(1);
   }
 };
 
-startServer();
+if (getNodeEnv() !== 'test') {
+  startServer();
+}

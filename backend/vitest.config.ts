@@ -1,10 +1,13 @@
-import { defineConfig } from 'vitest/config'
-import path from 'path'
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
     environment: 'node',
     globals: true,
+    include: ['tests/**/*.{test,spec}.{js,ts}'],
+    pool: 'threads',
+    maxWorkers: 1,
+    setupFiles: ['./tests/setupEnv.ts'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
@@ -13,14 +16,8 @@ export default defineConfig({
         'dist/',
         '**/*.d.ts',
         '**/*.config.*',
-        '**/index.ts'
-      ]
+        '**/index.ts',
+      ],
     },
-    setupFiles: ['./src/test/setup.ts']
   },
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src')
-    }
-  }
-})
+});
