@@ -52,6 +52,15 @@ export abstract class BaseError extends Error {
     this.name = this.constructor.name;
     Error.captureStackTrace(this, this.constructor);
   }
+
+  toJSON() {
+    return {
+      name: this.name,
+      message: this.message,
+      code: this.code,
+      statusCode: this.statusCode,
+    };
+  }
 }
 
 export class JsonSuccess<T> {
@@ -75,6 +84,16 @@ export class ValidationError extends BaseError {
     public readonly data?: any
   ) {
     super(message);
+  }
+
+  toJSON() {
+    return {
+      name: this.name,
+      message: this.message,
+      code: this.code,
+      statusCode: this.statusCode,
+      ...(this.data && { data: this.data }),
+    };
   }
 }
 
@@ -405,10 +424,17 @@ export const errorHandler = (
     );
 };
 
-export const notFoundHandler = (
-  req: Request,
-  _res: Response,
-  next: NextFunction
-) => {
-  next(new NotFoundError(`Route not found: ${req.originalUrl}`));
+export const notFoundHandler = (req: Request, res: Response) => {
+  const err = new NotFoundError(`Route not found: ${req.originalUrl}`).toJSON();
+
+  res
+    .status(err.statusCode)
+    .json(
+      createErrorResponse(
+        err.code,
+        typeof err.message === 'object'
+          ? { ...(err.message as object) }
+          : { message: err.message }
+      )
+    );
 };
