@@ -67,7 +67,7 @@ describe('Authentication API', () => {
             email: 'test@example.com',
             password: 'password123',
           },
-          expectedError: 'name is required',
+          expectedError: 'name must be a string',
         },
       ];
 

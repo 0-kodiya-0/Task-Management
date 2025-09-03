@@ -1,4 +1,11 @@
-import { describe, test, expect, beforeAll, afterAll } from 'vitest';
+import {
+  describe,
+  test,
+  expect,
+  beforeAll,
+  afterAll,
+  beforeEach,
+} from 'vitest';
 import { startServer } from '../src/index.ts';
 import testBase from './testBase.ts';
 import type { Server } from 'http';
@@ -55,6 +62,10 @@ describe('Task API', () => {
   });
 
   describe('GET /api/tasks', () => {
+    beforeEach(async () => {
+      await testBase.resetDatabase(false, { user: false, task: true });
+    });
+
     test('should return empty list when user has no tasks', async () => {
       const response = await testSession
         .get('/api/tasks')
@@ -144,7 +155,7 @@ describe('Task API', () => {
         },
         {
           taskData: {},
-          expectedError: 'task title is required',
+          expectedError: 'task title must be a string',
         },
       ];
 
@@ -226,11 +237,11 @@ describe('Task API', () => {
       const testCases = [
         {
           updateData: { completed: 'invalid' },
-          expectedError: 'expected boolean',
+          expectedError: 'task complete must be either true or false',
         },
         {
           updateData: {},
-          expectedError: 'required',
+          expectedError: 'task complete must be either true or false',
         },
       ];
 
@@ -285,6 +296,7 @@ describe('Task API', () => {
     let taskId: string;
 
     beforeAll(async () => {
+      await testBase.resetDatabase(false, { user: false, task: true });
       // Create a task for delete tests
       const createResponse = await testSession
         .post('/api/tasks')

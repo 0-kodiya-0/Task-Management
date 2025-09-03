@@ -13,11 +13,21 @@ const createSuperTestSession = (app: Server) => {
   return supertest(app);
 };
 
-async function resetDatabase(drop: boolean = true) {
+async function resetDatabase(
+  drop: boolean = true,
+  resetDB: { user: boolean; task: boolean } = {
+    user: true,
+    task: true,
+  }
+) {
   try {
     // Clear all collections
-    await User.deleteMany({});
-    await Task.deleteMany({});
+    if (resetDB.user) {
+      await User.deleteMany({});
+    }
+    if (resetDB.task) {
+      await Task.deleteMany({});
+    }
 
     // Reset any auto-increment counters if needed
     if (drop) {
