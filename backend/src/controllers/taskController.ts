@@ -10,7 +10,7 @@ export const getTasks = asyncHandler(
 
     const result = await TaskService.getTasks(userId);
 
-    next(new JsonSuccess({ data: result }));
+    next(new JsonSuccess(result));
   }
 );
 
@@ -21,15 +21,7 @@ export const createTask = asyncHandler(
 
     const result = await TaskService.createTask(userId, { title });
 
-    next(
-      new JsonSuccess(
-        {
-          message: 'Task created successfully',
-          data: result,
-        },
-        201
-      )
-    );
+    next(new JsonSuccess(result, 201));
   }
 );
 
@@ -41,12 +33,7 @@ export const updateTask = asyncHandler(
 
     const result = await TaskService.updateTask(userId, id, { completed });
 
-    next(
-      new JsonSuccess({
-        message: 'Task updated successfully',
-        data: result,
-      })
-    );
+    next(new JsonSuccess(result));
   }
 );
 
