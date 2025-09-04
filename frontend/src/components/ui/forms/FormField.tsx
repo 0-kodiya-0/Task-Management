@@ -11,6 +11,8 @@ export const FormField: React.FC<{
 }> = ({ type, placeholder, register, error }) => (
   <div>
     <Input type={type} placeholder={placeholder} {...register} />
-    {error && <ErrorMessage message={error} />}
+    {error && (
+      <ErrorMessage message={error} className="text-red-600 text-sm mt-1" />
+    )}
   </div>
 );
