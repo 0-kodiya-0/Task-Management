@@ -8,6 +8,7 @@ export const ErrorMessage: React.FC<{
     className={
       className || 'bg-red-50 text-red-700 p-3 rounded-md mb-6 text-sm'
     }
+    data-testid="error-message"
   >
     {message}
   </div>

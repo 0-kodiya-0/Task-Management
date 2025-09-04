@@ -68,7 +68,10 @@ export const Landing: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-100/50">
+    <div
+      className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-100/50"
+      data-testid="landing-page"
+    >
       <Header
         onLoginOpen={handleLoginOpen}
         onRegisterOpen={handleRegisterOpen}

@@ -16,12 +16,18 @@ export const Header: React.FC<{
           <h1 className="text-xl font-bold text-gray-900">TaskFlow</h1>
         </div>
         <div className="flex items-center space-x-3">
-          <Button variant="ghost" onClick={onLoginOpen} className="rounded-xl">
+          <Button
+            variant="ghost"
+            onClick={onLoginOpen}
+            className="rounded-xl"
+            data-testid="sign-in-button"
+          >
             Sign In
           </Button>
           <Button
             onClick={onRegisterOpen}
             className="rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+            data-testid="get-started-button"
           >
             Get Started
           </Button>

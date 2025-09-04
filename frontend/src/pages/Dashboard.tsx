@@ -20,7 +20,10 @@ export const Dashboard: React.FC = () => {
   const completedTasks = tasks.filter(task => task.completed).length;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50/50 via-slate-50 to-indigo-50/50">
+    <div
+      className="min-h-screen bg-gradient-to-br from-blue-50/50 via-slate-50 to-indigo-50/50"
+      data-testid="dashboard"
+    >
       <Header userName={user?.name || 'User'} onLogout={logout} />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

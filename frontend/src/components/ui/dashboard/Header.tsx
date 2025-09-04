@@ -14,7 +14,10 @@ export const Header: React.FC<{
             <User className="h-5 w-5 text-white" />
           </div>
           <div className="hidden sm:block">
-            <h1 className="text-lg font-semibold text-gray-900">
+            <h1
+              className="text-lg font-semibold text-gray-900"
+              data-testid="user-name"
+            >
               Welcome back, {userName}
             </h1>
             <p className="text-sm text-gray-600">
@@ -22,7 +25,10 @@ export const Header: React.FC<{
             </p>
           </div>
           <div className="sm:hidden">
-            <h1 className="text-lg font-semibold text-gray-900">
+            <h1
+              className="text-lg font-semibold text-gray-900"
+              data-testid="user-name"
+            >
               Hi, {userName}
             </h1>
           </div>
@@ -32,6 +38,7 @@ export const Header: React.FC<{
           onClick={onLogout}
           size="sm"
           className="rounded-full"
+          data-testid="logout-button"
         >
           <LogOut className="h-4 w-4 mr-2" />
           <span className="hidden sm:inline">Logout</span>

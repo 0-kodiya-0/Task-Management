@@ -8,13 +8,15 @@ export const FormField: React.FC<{
   placeholder: string;
   register: UseFormRegisterReturn;
   error?: string;
-}> = ({ type, placeholder, register, error }) => (
+  testId?: string;
+}> = ({ type, placeholder, register, error, testId }) => (
   <div>
     <Input
       type={type}
       placeholder={placeholder}
       {...register}
       className="rounded-xl h-11 border-gray-200 bg-white/70 backdrop-blur-sm focus:bg-white transition-all"
+      data-testid={testId}
     />
     {error && (
       <ErrorMessage

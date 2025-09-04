@@ -31,7 +31,10 @@ export const AddTaskForm: React.FC<{
   };
 
   return (
-    <Card className="mb-8 bg-gradient-to-r from-green-50/50 to-emerald-50/50 backdrop-blur-sm border-0 shadow-sm">
+    <Card
+      className="mb-8 bg-gradient-to-r from-green-50/50 to-emerald-50/50 backdrop-blur-sm border-0 shadow-sm"
+      data-testid="add-task-form"
+    >
       <CardHeader>
         <CardTitle className="text-gray-800">Add New Task</CardTitle>
       </CardHeader>
@@ -44,6 +47,7 @@ export const AddTaskForm: React.FC<{
               className={`rounded-xl border-gray-200/60 bg-white/70 backdrop-blur-sm ${
                 errors.title ? 'border-red-300' : ''
               }`}
+              data-testid="task-input"
             />
             {errors.title && (
               <ErrorMessage
@@ -52,7 +56,11 @@ export const AddTaskForm: React.FC<{
               />
             )}
           </div>
-          <Button type="submit" className="rounded-xl px-6">
+          <Button
+            type="submit"
+            className="rounded-xl px-6"
+            data-testid="add-task-button"
+          >
             <Plus className="h-4 w-4 mr-2" />
             Add
           </Button>
