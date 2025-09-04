@@ -11,6 +11,7 @@ import {
   CardTitle,
 } from '@/components/shadcn.ui/card';
 import { taskSchema, type TaskFormData } from '@/lib/validation';
+import { ErrorMessage } from '../common/ErrorMessage';
 
 export const AddTaskForm: React.FC<{
   onSubmit: (data: TaskFormData) => void;
@@ -43,9 +44,10 @@ export const AddTaskForm: React.FC<{
               className={errors.title ? 'border-red-500' : ''}
             />
             {errors.title && (
-              <p className="text-red-600 text-sm mt-1">
-                {errors.title.message}
-              </p>
+              <ErrorMessage
+                message={errors.title?.message || 'UNKNOWN ERROR'}
+                className="text-red-600 text-sm mt-1"
+              />
             )}
           </div>
           <Button type="submit">

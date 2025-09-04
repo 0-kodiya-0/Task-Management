@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 23
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint Backend
+        run: npm run lint:backend
+
+      - name: Lint Frontend
+        run: npm run lint:frontend
+
+      - name: Prepare MongoDB Memory Server
+        run: mkdir -p backend/.temp/db
+
+      - name: Test Backend
+        run: npm run test:backend
+
+      - name: Test Frontend
+        run: npm run test:frontend
+
+      - name: Build Backend
+        run: npm run build:backend
+
+      - name: Build Frontend
+        run: npm run build:frontend

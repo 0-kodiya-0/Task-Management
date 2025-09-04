@@ -13,8 +13,8 @@ export const CONDITIONALLY_REQUIRED_ENV_VARS = {
 // Define optional environment variables with defaults
 export const OPTIONAL_ENV_VARS = {
   NODE_ENV: 'development',
-  PORT: '3000',
-  FRONTEND_URL: 'http://localhost:5173',
+  PORT: '5000',
+  FRONTEND_URL: 'http://localhost:3000',
   USE_MEMORY_DB: 'false',
   MEMORY_DB_NAME: 'test-db',
   MEMORY_DB_PATH: './.temp/db',

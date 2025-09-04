@@ -10,6 +10,7 @@ import { Header } from '@/components/ui/landing/Header';
 import { HeroSection } from '@/components/ui/landing/HeroSection';
 import { DemoSection } from '@/components/ui/landing/DemoSection';
 import { Footer } from '@/components/ui/landing/Footer';
+import type { ApiResponse, AuthResponse } from '@/services/api.types';
 
 export const Landing: React.FC = () => {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -19,7 +20,9 @@ export const Landing: React.FC = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleAuth = async (apiCall: () => Promise<any>) => {
+  const handleAuth = async (
+    apiCall: () => Promise<ApiResponse<AuthResponse>>
+  ) => {
     setIsLoading(true);
     setError('');
 
@@ -31,7 +34,7 @@ export const Landing: React.FC = () => {
       } else {
         setError(response.error?.message || 'Authentication failed');
       }
-    } catch (err: any) {
+    } catch {
       setError('An unexpected error occurred');
     } finally {
       setIsLoading(false);

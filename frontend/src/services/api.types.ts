@@ -17,7 +17,7 @@ export interface ApiResponse<T> {
   data?: T;
   error?: {
     code: string;
-    message: any;
+    message: string;
   };
 }
 

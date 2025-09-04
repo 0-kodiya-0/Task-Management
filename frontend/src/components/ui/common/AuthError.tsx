@@ -2,5 +2,8 @@ import React from 'react';
 import { ErrorMessage } from './ErrorMessage';
 
 export const AuthError: React.FC<{ error: string }> = ({ error }) => (
-  <ErrorMessage message={error} />
+  <ErrorMessage
+    message={error}
+    className="bg-red-50 text-red-700 p-3 rounded-md text-sm"
+  />
 );
