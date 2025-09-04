@@ -1,10 +1,16 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import type { User } from '../services/api';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
+import { authAPI } from '@/services/api';
+import type { User } from '@/services/api.types';
 
 interface AuthContextType {
   user: User | null;
-  token: string | null;
-  login: (user: User, token: string) => void;
+  login: (user: User) => void;
   logout: () => void;
   isAuthenticated: boolean;
   isLoading: boolean;
@@ -14,7 +20,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (context === undefined) {
+  if (!context) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
@@ -24,45 +30,54 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    const storedToken = localStorage.getItem('authToken');
+  const initAuth = useCallback(async () => {
     const storedUser = localStorage.getItem('user');
-
-    if (storedToken && storedUser) {
-      setToken(storedToken);
+    if (storedUser) {
       setUser(JSON.parse(storedUser));
     }
+
+    // Verify with server
+    const response = await authAPI.getCurrentUser();
+    if (response.success && response.data) {
+      const userData = response.data.user;
+      setUser(userData);
+      localStorage.setItem('user', JSON.stringify(userData));
+    } else {
+      setUser(null);
+      localStorage.removeItem('user');
+    }
+
     setIsLoading(false);
   }, []);
 
-  const login = (userData: User, userToken: string) => {
+  const login = useCallback((userData: User) => {
     setUser(userData);
-    setToken(userToken);
-    localStorage.setItem('authToken', userToken);
     localStorage.setItem('user', JSON.stringify(userData));
-  };
+  }, []);
 
-  const logout = () => {
+  const logout = useCallback(async () => {
+    await authAPI.logout();
     setUser(null);
-    setToken(null);
-    localStorage.removeItem('authToken');
     localStorage.removeItem('user');
-  };
+  }, []);
 
-  const value = {
-    user,
-    token,
-    login,
-    logout,
-    isAuthenticated: !!user && !!token,
-    isLoading,
-  };
+  // Initialize auth state
+  useEffect(() => {
+    initAuth();
+  }, [initAuth]);
 
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider
+      value={{
+        user,
+        login,
+        logout,
+        isAuthenticated: !!user,
+        isLoading,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
