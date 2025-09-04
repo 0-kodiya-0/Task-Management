@@ -11,9 +11,10 @@ import { startServer } from '../src/index.ts';
 import type { Server } from 'http';
 import { initializeDB } from '../src/config/database.config.ts';
 import { processCleanup } from '../src/utils/processCleanup.ts';
+import TestAgent from 'supertest/lib/agent';
 
 describe('Authentication API', () => {
-  let testSession: any;
+  let testSession: TestAgent;
   let app: Server;
 
   // Setup and teardown
@@ -83,7 +84,7 @@ describe('Authentication API', () => {
       }
     });
 
-    test('should successfully register a new user', async () => {
+    test('should successfully register a new user and set cookie', async () => {
       const validResponse = await testSession.post('/api/auth/register').send({
         name: 'Test User',
         email: 'test@example.com',
@@ -97,6 +98,12 @@ describe('Authentication API', () => {
       expect(validResponse.body.data.user.email).toBe('test@example.com');
       expect(validResponse.body.data.user.name).toBe('Test User');
       expect(validResponse.body.data.user).not.toHaveProperty('password');
+
+      // Check that cookie is set
+      expect(validResponse.headers['set-cookie']).toBeDefined();
+      const cookieHeader = validResponse.headers['set-cookie'][0];
+      expect(cookieHeader).toContain('authToken=');
+      expect(cookieHeader).toContain('HttpOnly');
     });
 
     test('should prevent duplicate email registration', async () => {
@@ -196,7 +203,7 @@ describe('Authentication API', () => {
       }
     });
 
-    test('should successfully login with valid credentials', async () => {
+    test('should successfully login with valid credentials and set cookie', async () => {
       const response = await testSession.post('/api/auth/login').send({
         email: 'login@example.com',
         password: 'password123',
@@ -208,11 +215,18 @@ describe('Authentication API', () => {
       expect(response.body.data).toHaveProperty('user');
       expect(response.body.data.user.email).toBe('login@example.com');
       expect(response.body.data.user).not.toHaveProperty('password');
+
+      // Check that cookie is set
+      expect(response.headers['set-cookie']).toBeDefined();
+      const cookieHeader = response.headers['set-cookie'][0];
+      expect(cookieHeader).toContain('authToken=');
+      expect(cookieHeader).toContain('HttpOnly');
     });
   });
 
   describe('GET /api/auth/me', () => {
     let authToken: string;
+    let authCookies: string;
 
     beforeAll(async () => {
       // Register and get token
@@ -225,6 +239,7 @@ describe('Authentication API', () => {
         });
 
       authToken = registerResponse.body.data.token;
+      authCookies = registerResponse.headers['set-cookie'];
     });
 
     test('should require authentication', async () => {
@@ -243,7 +258,7 @@ describe('Authentication API', () => {
       expect(response.body.success).toBe(false);
     });
 
-    test('should return current user with valid token', async () => {
+    test('should return current user with valid token with authorization header', async () => {
       const response = await testSession
         .get('/api/auth/me')
         .set('Authorization', `Bearer ${authToken}`);
@@ -254,10 +269,22 @@ describe('Authentication API', () => {
       expect(response.body.data.user.name).toBe('Me Test User');
       expect(response.body.data.user).not.toHaveProperty('password');
     });
+
+    test('should return current user with valid token with cookie', async () => {
+      const response = await testSession
+        .get('/api/auth/me')
+        .set('Cookie', authCookies);
+
+      expect(response.status).toBe(200);
+      expect(response.body.success).toBe(true);
+      expect(response.body.data.user.email).toBe('me@example.com');
+      expect(response.body.data.user.name).toBe('Me Test User');
+      expect(response.body.data.user).not.toHaveProperty('password');
+    });
   });
 
   describe('POST /api/auth/logout', () => {
-    let authToken: string;
+    let authCookies: string;
 
     beforeAll(async () => {
       // Register and get token
@@ -269,7 +296,7 @@ describe('Authentication API', () => {
           password: 'password123',
         });
 
-      authToken = registerResponse.body.data.token;
+      authCookies = registerResponse.headers['set-cookie'];
     });
 
     test('should require authentication', async () => {
@@ -279,10 +306,30 @@ describe('Authentication API', () => {
       expect(response.body.success).toBe(false);
     });
 
-    test('should successfully logout with valid token', async () => {
+    test('should successfully logout with valid cookie and clear cookie', async () => {
       const response = await testSession
         .post('/api/auth/logout')
-        .set('Authorization', `Bearer ${authToken}`);
+        .set('Cookie', authCookies);
+
+      expect(response.status).toBe(200);
+      expect(response.body.success).toBe(true);
+      expect(response.body.data.message).toBe('Logged out successfully');
+
+      // Check that cookie is cleared
+      expect(response.headers['set-cookie']).toBeDefined();
+      const cookieHeader = response.headers['set-cookie'][0];
+      expect(cookieHeader).toContain('authToken=;');
+    });
+
+    test('should successfully logout with valid Authorization header', async () => {
+      const loginResponse = await testSession.post('/api/auth/login').send({
+        email: 'logout@example.com',
+        password: 'password123',
+      });
+
+      const response = await testSession
+        .post('/api/auth/logout')
+        .set('Authorization', `Bearer ${loginResponse.body.data.token}`);
 
       expect(response.status).toBe(200);
       expect(response.body.success).toBe(true);

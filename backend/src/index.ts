@@ -14,6 +14,8 @@ import {
 } from './utils/responseHandlers.ts';
 import { processCleanup } from './utils/processCleanup.ts';
 import { logger } from './utils/logger.ts';
+import cookieParser from 'cookie-parser';
+import expressWinston from 'express-winston';
 
 const app = express();
 const PORT = getPort();
@@ -29,8 +31,19 @@ app.use(
   })
 );
 
+app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use(
+  expressWinston.logger({
+    winstonInstance: logger,
+    msg: 'HTTP {{req.method}} {{req.url}} {{res.statusCode}} {{res.responseTime}}ms',
+    expressFormat: false,
+    colorize: false,
+    ignoreRoute: () => false,
+  })
+);
 
 // Health check
 app.get('/api/health', (_req, res) => {
@@ -45,7 +58,6 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/tasks', taskRoutes);
 
-// Apply error handlers in correct order
 app.use(jwtErrorHandler);
 app.use(mongoErrorHandler);
 app.use(successHandler);

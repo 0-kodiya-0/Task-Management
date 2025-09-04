@@ -5,10 +5,10 @@ import { JsonSuccess } from '../utils/responseHandlers.ts';
 import type { AuthRequest } from '../middleware/auth.ts';
 
 export const register = asyncHandler(
-  async (req: AuthRequest, _res: Response, next: NextFunction) => {
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
     const { name, email, password } = req.body;
 
-    const result = await AuthService.register({ name, email, password });
+    const result = await AuthService.register({ name, email, password }, res);
 
     next(
       new JsonSuccess(
@@ -23,10 +23,10 @@ export const register = asyncHandler(
 );
 
 export const login = asyncHandler(
-  async (req: AuthRequest, _res: Response, next: NextFunction) => {
+  async (req: AuthRequest, res: Response, next: NextFunction) => {
     const { email, password } = req.body;
 
-    const result = await AuthService.login({ email, password });
+    const result = await AuthService.login({ email, password }, res);
 
     next(
       new JsonSuccess({
@@ -48,14 +48,9 @@ export const getCurrentUser = asyncHandler(
 );
 
 export const logout = asyncHandler(
-  async (_req: AuthRequest, _res: Response, next: NextFunction) => {
-    // Since we're using JWT, logout is handled client-side by removing the token
-    // Here we could implement token blacklisting if needed
+  async (_req: AuthRequest, res: Response, next: NextFunction) => {
+    const result = await AuthService.logout(res);
 
-    next(
-      new JsonSuccess({
-        message: 'Logged out successfully',
-      })
-    );
+    next(new JsonSuccess(result));
   }
 );
