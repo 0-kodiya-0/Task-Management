@@ -26,5 +26,8 @@ export default tseslint.config([
         tsconfigRootDir: __dirname,
       },
     },
+    rules: {
+      "react-refresh/only-export-components": "off"
+    }
   },
 ])
