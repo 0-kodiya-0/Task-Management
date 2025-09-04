@@ -9,7 +9,7 @@
     "start": "node dist/index.js",
     "lint": "eslint . ",
     "lint:fix": "eslint . --fix",
-    "test": "vitest",
+    "test": "vitest --run --passWithNoTests",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage"
   },
