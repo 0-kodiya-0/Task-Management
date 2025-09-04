@@ -38,6 +38,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
   expressWinston.logger({
     winstonInstance: logger,
+    meta: false,
     msg: 'HTTP {{req.method}} {{req.url}} {{res.statusCode}} {{res.responseTime}}ms',
     expressFormat: false,
     colorize: false,
