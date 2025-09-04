@@ -25,7 +25,7 @@ jobs:
         run: npm run lint:frontend
 
       - name: Prepare MongoDB Memory Server
-        run: mkdir -p ./.temp/db
+        run: mkdir -p backend/.temp/db
 
       - name: Test Backend
         run: npm run test:backend
