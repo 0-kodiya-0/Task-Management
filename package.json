@@ -7,6 +7,9 @@
     "backend"
   ],
   "scripts": {
+    "start": "concurrently \"npm run start:frontend\" \"npm run start:backend\"",
+    "start:frontend": "npm run start --workspace=frontend",
+    "start:backend": "npm run start --workspace=backend",
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
     "dev:frontend": "npm run dev --workspace=frontend",
     "dev:backend": "npm run dev --workspace=backend",
@@ -24,7 +27,11 @@
     "test:backend": "npm run test --workspace=backend",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "clean": "rm -rf frontend/dist backend/dist frontend/node_modules backend/node_modules node_modules"
+    "clean": "rm -rf frontend/dist backend/dist frontend/node_modules backend/node_modules node_modules",
+    "clean:build": "npm run clean:build --workspace=frontend && npm run clean:build --workspace=backend",
+    "clean:build:frontend": "npm run clean:build --workspace=frontend",
+    "clean:build:backend": "npm run clean:build --workspace=backend",
+    "ci:local": "npm run clean && npm ci && npm run lint && npm run test && npm run build"
   },
   "keywords": [],
   "author": "",
