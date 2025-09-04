@@ -10,9 +10,17 @@ export const FormField: React.FC<{
   error?: string;
 }> = ({ type, placeholder, register, error }) => (
   <div>
-    <Input type={type} placeholder={placeholder} {...register} />
+    <Input
+      type={type}
+      placeholder={placeholder}
+      {...register}
+      className="rounded-xl h-11 border-gray-200 bg-white/70 backdrop-blur-sm focus:bg-white transition-all"
+    />
     {error && (
-      <ErrorMessage message={error} className="text-red-600 text-sm mt-1" />
+      <ErrorMessage
+        message={error}
+        className="text-red-600 text-sm mt-2 bg-red-50/80 p-3 rounded-lg backdrop-blur-sm"
+      />
     )}
   </div>
 );

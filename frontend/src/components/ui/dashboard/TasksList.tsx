@@ -7,16 +7,16 @@ import {
 } from '@/components/shadcn.ui/card';
 import type { Task } from '@/services/api.types';
 import { EmptyState } from '../common/EmptyState';
-import { TaskItem } from '../common/TaskItem';
+import { TaskItem } from './TaskItem';
 
 export const TasksList: React.FC<{
   tasks: Task[];
   onToggleTask: (id: string, completed: boolean) => void;
   onDeleteTask: (id: string) => void;
 }> = ({ tasks, onToggleTask, onDeleteTask }) => (
-  <Card>
+  <Card className="bg-gradient-to-b from-white/70 to-gray-50/70 backdrop-blur-sm border-0 shadow-sm">
     <CardHeader>
-      <CardTitle>Your Tasks</CardTitle>
+      <CardTitle className="text-gray-800">Your Tasks</CardTitle>
     </CardHeader>
     <CardContent>
       {tasks.length === 0 ? (
