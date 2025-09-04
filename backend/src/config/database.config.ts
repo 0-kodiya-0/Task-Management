@@ -7,6 +7,7 @@ import {
   getMemoryDBPath,
   getMemoryDBPort,
   getMemoryDBVersion,
+  getNodeEnv,
 } from './env.config.ts';
 import { logger } from '../utils/logger.ts';
 import { processCleanup } from '../utils/processCleanup.ts';
@@ -83,7 +84,7 @@ export const initializeDB = async (): Promise<mongoose.Connection> => {
 
     let mongoURI: string;
 
-    if (useMemoryDB()) {
+    if (useMemoryDB() && getNodeEnv() !== 'production') {
       mongoURI = await initializeMemoryDB();
       logger.info('Using MongoDB Memory Server for database connection');
     } else {
