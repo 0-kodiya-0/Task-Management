@@ -1,9 +1,10 @@
 {
-    "editor.formatOnSave": true,
-    "json.schemas": [
-        {
-            "fileMatch": ["nodemon.json"],
-            "url": "https://json.schemastore.org/nodemon.json"
-        }
-    ]
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "json.schemas": [
+    {
+      "fileMatch": ["nodemon.json"],
+      "url": "https://json.schemastore.org/nodemon.json"
+    }
+  ]
 }
