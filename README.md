@@ -109,7 +109,7 @@ Run the built apps:
 npm run start
 ```
 
-- Frontend: [http://localhost:5173](http://localhost:5173)
+- Frontend: [http://localhost:3000](http://localhost:3000)
 - Backend API: [http://localhost:5000](http://localhost:5000)
 
 ---
@@ -128,7 +128,7 @@ Run in the background:
 docker-compose up -d --build
 ```
 
-- Frontend: [http://localhost:8080](http://localhost:5173)
+- Frontend: [http://localhost:8080](http://localhost:8080)
 - Backend API: [http://localhost:5000](http://localhost:5000)
 
 ---
