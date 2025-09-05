@@ -100,7 +100,7 @@ describe('Authentication API', () => {
       expect(validResponse.body.data.user).not.toHaveProperty('password');
 
       // Check that cookie is set
-      expect(validResponse.headers['set-cookie']).toBeInTheDocument();
+      expect(validResponse.headers['set-cookie']).toBeDefined();
       const cookieHeader = validResponse.headers['set-cookie'][0];
       expect(cookieHeader).toContain('authToken=');
       expect(cookieHeader).toContain('HttpOnly');
@@ -217,7 +217,7 @@ describe('Authentication API', () => {
       expect(response.body.data.user).not.toHaveProperty('password');
 
       // Check that cookie is set
-      expect(response.headers['set-cookie']).toBeInTheDocument();
+      expect(response.headers['set-cookie']).toBeDefined();
       const cookieHeader = response.headers['set-cookie'][0];
       expect(cookieHeader).toContain('authToken=');
       expect(cookieHeader).toContain('HttpOnly');
@@ -316,7 +316,7 @@ describe('Authentication API', () => {
       expect(response.body.data.message).toBe('Logged out successfully');
 
       // Check that cookie is cleared
-      expect(response.headers['set-cookie']).toBeInTheDocument();
+      expect(response.headers['set-cookie']).toBeDefined();
       const cookieHeader = response.headers['set-cookie'][0];
       expect(cookieHeader).toContain('authToken=;');
     });
