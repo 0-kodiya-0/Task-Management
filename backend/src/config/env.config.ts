@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 
 // Define required environment variables
-export const REQUIRED_ENV_VARS = ['JWT_SECRET'];
+export const REQUIRED_ENV_VARS = ['JWT_SECRET', 'FRONTEND_URL'];
 
 // Define conditionally required environment variables
 export const CONDITIONALLY_REQUIRED_ENV_VARS = {
@@ -14,7 +14,6 @@ export const CONDITIONALLY_REQUIRED_ENV_VARS = {
 export const OPTIONAL_ENV_VARS = {
   NODE_ENV: 'development',
   PORT: '5000',
-  FRONTEND_URL: 'http://localhost:3000',
   USE_MEMORY_DB: 'false',
   MEMORY_DB_NAME: 'test-db',
   MEMORY_DB_PATH: './.temp/db',

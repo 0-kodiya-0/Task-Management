@@ -31,27 +31,38 @@ export const AddTaskForm: React.FC<{
   };
 
   return (
-    <Card className="mb-8">
+    <Card
+      className="mb-8 bg-gradient-to-r from-green-50/50 to-emerald-50/50 backdrop-blur-sm border-0 shadow-sm"
+      data-testid="add-task-form"
+    >
       <CardHeader>
-        <CardTitle>Add New Task</CardTitle>
+        <CardTitle className="text-gray-800">Add New Task</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit(handleFormSubmit)} className="flex gap-2">
+        <form onSubmit={handleSubmit(handleFormSubmit)} className="flex gap-3">
           <div className="flex-1">
             <Input
               {...register('title')}
               placeholder="What needs to be done?"
-              className={errors.title ? 'border-red-500' : ''}
+              className={`rounded-xl border-gray-200/60 bg-white/70 backdrop-blur-sm ${
+                errors.title ? 'border-red-300' : ''
+              }`}
+              data-testid="task-input"
             />
             {errors.title && (
               <ErrorMessage
                 message={errors.title?.message || 'UNKNOWN ERROR'}
-                className="text-red-600 text-sm mt-1"
+                className="text-red-600 text-sm mt-1 bg-red-50/70 rounded-lg p-2"
               />
             )}
           </div>
-          <Button type="submit">
-            <Plus className="h-4 w-4" />
+          <Button
+            type="submit"
+            className="rounded-xl px-6"
+            data-testid="add-task-button"
+          >
+            <Plus className="h-4 w-4 mr-2" />
+            Add
           </Button>
         </form>
       </CardContent>

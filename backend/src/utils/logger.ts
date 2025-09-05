@@ -18,15 +18,16 @@ export const logger = winston.createLogger({
   ],
 });
 
-// If we're not in production, log to the console with a simple format
-if (getNodeEnv() !== 'production') {
-  logger.add(new winston.transports.Console({
+logger.add(
+  new winston.transports.Console({
     format: winston.format.combine(
       winston.format.colorize(),
       winston.format.simple(),
       winston.format.printf(({ level, message, timestamp, ...meta }) => {
-        return `${timestamp} [${level}]: ${message} ${Object.keys(meta).length ? JSON.stringify(meta, null, 2) : ''}`;
+        return getNodeEnv() !== 'production'
+          ? `${timestamp} [${level}]: ${message} ${Object.keys(meta).length ? JSON.stringify(meta, null, 2) : ''}`
+          : `${timestamp} [${level}]: ${message}`;
       })
-    )
-  }));
-}
+    ),
+  })
+);
