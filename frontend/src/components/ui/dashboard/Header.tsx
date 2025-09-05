@@ -16,7 +16,7 @@ export const Header: React.FC<{
           <div className="hidden sm:block">
             <h1
               className="text-lg font-semibold text-gray-900"
-              data-testid="user-name"
+              data-testid="user-name-welcome"
             >
               Welcome back, {userName}
             </h1>
@@ -27,7 +27,7 @@ export const Header: React.FC<{
           <div className="sm:hidden">
             <h1
               className="text-lg font-semibold text-gray-900"
-              data-testid="user-name"
+              data-testid="user-name-hi"
             >
               Hi, {userName}
             </h1>
