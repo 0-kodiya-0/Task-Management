@@ -4,6 +4,6 @@ import { ErrorMessage } from './ErrorMessage';
 export const AuthError: React.FC<{ error: string }> = ({ error }) => (
   <ErrorMessage
     message={error}
-    className="bg-red-50/80 text-red-700 p-4 rounded-xl text-sm backdrop-blur-sm border border-red-100"
+    className="bg-red-50 text-red-700 p-3 rounded border border-red-200 text-sm"
   />
 );

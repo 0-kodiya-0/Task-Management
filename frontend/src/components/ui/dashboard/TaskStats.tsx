@@ -1,6 +1,6 @@
 import React from 'react';
-import { Progress } from '@/components/shadcn.ui/progress';
 import { Card, CardContent } from '@/components/shadcn.ui/card';
+import { CircularProgress } from '../common/CircularProgress';
 
 export const TaskStats: React.FC<{
   totalTasks: number;
@@ -11,54 +11,45 @@ export const TaskStats: React.FC<{
 
   return (
     <Card
-      className="mb-8 bg-gradient-to-r from-blue-50/50 to-indigo-50/50 border-0 shadow-sm"
+      className="mb-8 bg-white border border-gray-200"
       data-testid="task-stats"
     >
-      <CardContent className="pt-6">
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="text-center">
+      <CardContent className="p-6">
+        <div className="flex items-center justify-between">
+          <div className="grid grid-cols-3 gap-8">
+            <div>
               <p
                 className="text-2xl font-bold text-gray-900"
                 data-testid="total-tasks"
               >
                 {totalTasks}
               </p>
-              <p className="text-sm text-gray-600">Total Tasks</p>
+              <p className="text-xs text-gray-500">Total</p>
             </div>
-            <div className="text-center">
+            <div>
               <p
-                className="text-2xl font-bold text-green-600"
+                className="text-2xl font-bold text-gray-900"
                 data-testid="completed-tasks"
               >
                 {completedTasks}
               </p>
-              <p className="text-sm text-gray-600">Completed</p>
+              <p className="text-xs text-gray-500">Complete</p>
             </div>
-            <div className="text-center">
+            <div>
               <p
-                className="text-2xl font-bold text-orange-600"
+                className="text-2xl font-bold text-gray-900"
                 data-testid="remaining-tasks"
               >
                 {totalTasks - completedTasks}
               </p>
-              <p className="text-sm text-gray-600">Remaining</p>
+              <p className="text-xs text-gray-500">Remaining</p>
             </div>
           </div>
-
-          <div className="space-y-2">
-            <div className="flex justify-between text-sm text-gray-600">
-              <span>Progress</span>
-              <span data-testid="progress-percentage">
-                {Math.round(progressPercentage)}%
-              </span>
-            </div>
-            <Progress
-              value={progressPercentage}
-              className="h-3"
-              data-testid="progress-bar"
-            />
-          </div>
+          <CircularProgress
+            value={progressPercentage}
+            size={80}
+            data-testid="progress-circle"
+          />
         </div>
       </CardContent>
     </Card>

@@ -10,13 +10,12 @@ export const TaskItem: React.FC<{
   onDelete: (id: string) => void;
 }> = ({ task, onToggle, onDelete }) => (
   <div
-    className="flex items-center space-x-3 p-4 bg-white/60 backdrop-blur-sm rounded-xl hover:bg-white/80 transition-all duration-200 border border-gray-100/50"
+    className="flex items-center space-x-3 p-4 bg-white border border-gray-200 hover:border-gray-300 transition-colors"
     data-testid="task-item"
   >
     <Checkbox
       checked={task.completed}
       onCheckedChange={checked => onToggle(task._id, Boolean(checked))}
-      className="rounded-md"
       data-testid="task-checkbox"
     />
     <div className="flex-1 min-w-0">
@@ -31,7 +30,7 @@ export const TaskItem: React.FC<{
       variant="ghost"
       size="sm"
       onClick={() => onDelete(task._id)}
-      className="text-red-500 hover:text-red-700 hover:bg-red-50 rounded-full"
+      className="text-gray-400 hover:text-red-600 h-8 w-8 p-0"
       data-testid="delete-task-button"
     >
       <Trash2 className="h-4 w-4" />

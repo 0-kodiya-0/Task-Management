@@ -20,7 +20,6 @@ export const Landing: React.FC = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  // Clear error when switching between dialogs
   useEffect(() => {
     setError('');
   }, [isLoginOpen, isRegisterOpen]);
@@ -68,16 +67,13 @@ export const Landing: React.FC = () => {
   };
 
   return (
-    <div
-      className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-100/50"
-      data-testid="landing-page"
-    >
+    <div className="min-h-screen bg-gray-50" data-testid="landing-page">
       <Header
         onLoginOpen={handleLoginOpen}
         onRegisterOpen={handleRegisterOpen}
       />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <main className="max-w-6xl mx-auto px-6">
         <HeroSection onGetStarted={handleRegisterOpen} />
         <FeaturesSection />
         <DemoSection onTryNow={handleRegisterOpen} />
@@ -85,7 +81,6 @@ export const Landing: React.FC = () => {
 
       <Footer />
 
-      {/* Auth Dialogs */}
       <Dialog open={isLoginOpen} onOpenChange={setIsLoginOpen}>
         <LoginForm onSubmit={handleLogin} isLoading={isLoading} error={error} />
       </Dialog>

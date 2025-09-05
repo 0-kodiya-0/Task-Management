@@ -15,14 +15,11 @@ export const FormField: React.FC<{
       type={type}
       placeholder={placeholder}
       {...register}
-      className="rounded-xl h-11 border-gray-200 bg-white/70 backdrop-blur-sm focus:bg-white transition-all"
+      className="h-10 border-gray-300 focus:border-gray-900"
       data-testid={testId}
     />
     {error && (
-      <ErrorMessage
-        message={error}
-        className="text-red-600 text-sm mt-2 bg-red-50/80 p-3 rounded-lg backdrop-blur-sm"
-      />
+      <ErrorMessage message={error} className="text-red-600 text-xs mt-2" />
     )}
   </div>
 );
