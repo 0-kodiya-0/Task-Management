@@ -31,7 +31,7 @@ export const Header: React.FC<{
           data-testid="logout-button"
         >
           <LogOut className="h-4 w-4 mr-2" />
-          Logout
+          <span className="hidden sm:inline">Logout</span>
         </Button>
       </div>
     </div>
