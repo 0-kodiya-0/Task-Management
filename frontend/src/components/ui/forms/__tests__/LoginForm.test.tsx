@@ -7,6 +7,7 @@ import {
   DialogWrapper,
 } from '@/test/test-utils';
 import { LoginForm } from '../LoginForm';
+import type { ComponentProps } from 'react';
 
 describe('LoginForm', () => {
   const mockOnSubmit = vi.fn();
@@ -15,7 +16,12 @@ describe('LoginForm', () => {
     vi.clearAllMocks();
   });
 
-  const renderLoginForm = (props: any = {}) => {
+  const renderLoginForm = (
+    props: Omit<
+      ComponentProps<typeof LoginForm>,
+      'onSubmit' | 'isLoading' | 'error'
+    > = {}
+  ) => {
     return render(
       <DialogWrapper>
         <LoginForm

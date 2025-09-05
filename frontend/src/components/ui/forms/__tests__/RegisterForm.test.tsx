@@ -7,6 +7,7 @@ import {
   DialogWrapper,
 } from '@/test/test-utils';
 import { RegisterForm } from '../RegisterForm';
+import type { ComponentProps } from 'react';
 
 describe('RegisterForm', () => {
   const mockOnSubmit = vi.fn();
@@ -15,7 +16,12 @@ describe('RegisterForm', () => {
     vi.clearAllMocks();
   });
 
-  const renderRegisterForm = (props: any = {}) => {
+  const renderRegisterForm = (
+    props: Omit<
+      ComponentProps<typeof RegisterForm>,
+      'onSubmit' | 'isLoading' | 'error'
+    > = {}
+  ) => {
     return render(
       <DialogWrapper>
         <RegisterForm
