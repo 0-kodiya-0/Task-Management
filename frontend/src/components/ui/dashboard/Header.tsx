@@ -6,42 +6,32 @@ export const Header: React.FC<{
   userName: string;
   onLogout: () => void;
 }> = ({ userName, onLogout }) => (
-  <header className="bg-white/80 backdrop-blur-sm border-b border-gray-100">
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+  <header className="bg-white border-b border-gray-200">
+    <div className="max-w-4xl mx-auto px-6">
       <div className="flex justify-between items-center h-16">
         <div className="flex items-center space-x-3">
-          <div className="bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full p-2">
-            <User className="h-5 w-5 text-white" />
+          <div className="bg-gray-900 rounded-lg p-2">
+            <User className="h-4 w-4 text-white" />
           </div>
-          <div className="hidden sm:block">
+          <div>
             <h1
-              className="text-lg font-semibold text-gray-900"
+              className="text-sm font-semibold text-gray-900"
               data-testid="user-name-welcome"
             >
-              Welcome back, {userName}
+              {userName}
             </h1>
-            <p className="text-sm text-gray-600">
-              Manage your tasks efficiently
-            </p>
-          </div>
-          <div className="sm:hidden">
-            <h1
-              className="text-lg font-semibold text-gray-900"
-              data-testid="user-name-hi"
-            >
-              Hi, {userName}
-            </h1>
+            <p className="text-xs text-gray-500">Task Manager</p>
           </div>
         </div>
         <Button
           variant="ghost"
           onClick={onLogout}
           size="sm"
-          className="rounded-full"
+          className="text-gray-600 hover:text-gray-900 h-9 px-3"
           data-testid="logout-button"
         >
           <LogOut className="h-4 w-4 mr-2" />
-          <span className="hidden sm:inline">Logout</span>
+          Logout
         </Button>
       </div>
     </div>

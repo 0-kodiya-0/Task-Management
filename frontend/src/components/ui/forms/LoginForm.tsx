@@ -26,15 +26,15 @@ export const LoginForm: React.FC<{
 
   return (
     <DialogContent
-      className="sm:max-w-md rounded-2xl bg-white/95 backdrop-blur-sm border-0 shadow-xl"
+      className="sm:max-w-md bg-white border border-gray-200"
       data-testid="login-form"
     >
       <DialogHeader>
-        <DialogTitle className="text-xl text-center text-gray-800">
-          Welcome Back
+        <DialogTitle className="text-xl font-semibold text-gray-900 text-center">
+          Sign In
         </DialogTitle>
       </DialogHeader>
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 mt-4">
         {error && <AuthError error={error} />}
         <FormField
           type="email"
@@ -52,7 +52,7 @@ export const LoginForm: React.FC<{
         />
         <Button
           type="submit"
-          className="w-full rounded-xl h-11 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
+          className="w-full bg-gray-900 hover:bg-gray-800 text-white h-10"
           disabled={isLoading}
           data-testid="login-submit-button"
         >

@@ -15,18 +15,22 @@ describe('TaskStats', () => {
   it('calculates progress percentage correctly', () => {
     render(<TaskStats totalTasks={10} completedTasks={7} />);
 
-    expect(screen.getByTestId('progress-percentage')).toHaveTextContent('70%');
+    expect(screen.getByTestId('progress-circle-percentage')).toHaveTextContent(
+      '70%'
+    );
   });
 
   it('shows 0% when no tasks', () => {
     render(<TaskStats totalTasks={0} completedTasks={0} />);
 
-    expect(screen.getByTestId('progress-percentage')).toHaveTextContent('0%');
+    expect(screen.getByTestId('progress-circle-percentage')).toHaveTextContent(
+      '0%'
+    );
   });
 
   it('renders progress bar', () => {
     render(<TaskStats totalTasks={4} completedTasks={2} />);
 
-    expect(screen.getByTestId('progress-bar')).toBeInTheDocument();
+    expect(screen.getByTestId('progress-circle')).toBeInTheDocument();
   });
 });

@@ -1,36 +1,30 @@
 import React from 'react';
 import { Button } from '@/components/shadcn.ui/button';
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from '@/components/shadcn.ui/card';
-import { DemoTask } from '../common/DemoTask';
+import { DemoTask } from './DemoTask';
 
 export const DemoSection: React.FC<{ onTryNow: () => void }> = ({
   onTryNow,
 }) => (
-  <Card className="max-w-2xl mx-auto shadow-2xl bg-white/80 backdrop-blur-sm border-0 rounded-3xl">
-    <CardHeader>
-      <CardTitle className="text-center text-2xl text-gray-800">
-        See It In Action
-      </CardTitle>
-    </CardHeader>
-    <CardContent>
-      <div className="space-y-4">
-        <DemoTask completed={true} text="Morning workout" />
-        <DemoTask completed={false} text="Review project proposal" />
-        <DemoTask completed={false} text="Buy groceries" />
+  <div className="py-20">
+    <div className="max-w-md mx-auto">
+      <h2 className="text-2xl font-semibold text-gray-900 text-center mb-8">
+        Preview
+      </h2>
+      <div className="bg-white border border-gray-200 rounded-lg p-6 mb-8">
+        <div className="space-y-3">
+          <DemoTask completed={true} text="Morning workout" />
+          <DemoTask completed={false} text="Review project proposal" />
+          <DemoTask completed={false} text="Buy groceries" />
+        </div>
       </div>
-      <div className="mt-8 text-center">
+      <div className="text-center">
         <Button
           onClick={onTryNow}
-          className="rounded-xl px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
+          className="bg-gray-900 hover:bg-gray-800 text-white h-10 px-6"
         >
-          Try It Now
+          Try Now
         </Button>
       </div>
-    </CardContent>
-  </Card>
+    </div>
+  </div>
 );

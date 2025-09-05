@@ -13,9 +13,8 @@ describe('Header', () => {
     render(<Header userName="John Doe" onLogout={mockOnLogout} />);
 
     expect(screen.getByTestId('user-name-welcome').textContent).toBe(
-      'Welcome back, John Doe'
+      'John Doe'
     );
-    expect(screen.getByTestId('user-name-hi').textContent).toBe('Hi, John Doe');
     expect(screen.getByTestId('logout-button')).toBeInTheDocument();
   });
 

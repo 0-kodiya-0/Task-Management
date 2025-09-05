@@ -14,18 +14,17 @@ export const TasksList: React.FC<{
   onToggleTask: (id: string, completed: boolean) => void;
   onDeleteTask: (id: string) => void;
 }> = ({ tasks, onToggleTask, onDeleteTask }) => (
-  <Card
-    className="bg-gradient-to-b from-white/70 to-gray-50/70 backdrop-blur-sm border-0 shadow-sm"
-    data-testid="tasks-list"
-  >
-    <CardHeader>
-      <CardTitle className="text-gray-800">Your Tasks</CardTitle>
+  <Card className="bg-white border border-gray-200" data-testid="tasks-list">
+    <CardHeader className="pb-4">
+      <CardTitle className="text-lg font-semibold text-gray-900">
+        Tasks
+      </CardTitle>
     </CardHeader>
-    <CardContent>
+    <CardContent className="pt-0">
       {tasks.length === 0 ? (
-        <EmptyState message="No tasks yet. Create your first task above!" />
+        <EmptyState message="No tasks yet. Add your first task above." />
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-2">
           {tasks.map(task => (
             <TaskItem
               key={task._id}

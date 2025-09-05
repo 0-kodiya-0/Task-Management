@@ -20,19 +20,16 @@ export const Dashboard: React.FC = () => {
   const completedTasks = tasks.filter(task => task.completed).length;
 
   return (
-    <div
-      className="min-h-screen bg-gradient-to-br from-blue-50/50 via-slate-50 to-indigo-50/50"
-      data-testid="dashboard"
-    >
+    <div className="min-h-screen bg-gray-50" data-testid="dashboard">
       <Header userName={user?.name || 'User'} onLogout={logout} />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-4xl mx-auto px-6 py-8">
         <TaskStats totalTasks={tasks.length} completedTasks={completedTasks} />
         <AddTaskForm onSubmit={addTask} />
         {error && (
           <ErrorMessage
             message={error}
-            className="mb-6 bg-red-50/80 text-red-700 p-4 rounded-xl backdrop-blur-sm border border-red-100"
+            className="mb-6 bg-red-50 text-red-700 p-3 rounded border border-red-200 text-sm"
           />
         )}
         <TasksList
